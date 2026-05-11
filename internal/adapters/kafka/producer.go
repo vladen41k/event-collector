@@ -16,8 +16,8 @@ type Producer struct {
 func NewProducer(cfg *config.KafkaProducer) *Producer {
 	return &Producer{
 		writer: &kafkaGo.Writer{
-			Addr: kafkaGo.TCP(cfg.Address),
-			Topic: cfg.Topic,
+			Addr:     kafkaGo.TCP(cfg.Address),
+			Topic:    cfg.Topic,
 			Balancer: &kafkaGo.LeastBytes{},
 		},
 	}
@@ -29,8 +29,13 @@ func (p *Producer) Send(ctx context.Context, event *entity.Event) error {
 		return err
 	}
 
+	key := event.SessionID
+	if key == "" {
+		key = event.EventType
+	}
+
 	return p.writer.WriteMessages(ctx, kafkaGo.Message{
-		Key: []byte(event.Event),
+		Key:   []byte(key),
 		Value: payload,
 	})
 }

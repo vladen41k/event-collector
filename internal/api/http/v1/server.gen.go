@@ -9,14 +9,19 @@ import (
 	"encoding/json"
 	"fmt"
 	"net/http"
+	"time"
 
 	"github.com/go-chi/chi/v5"
 )
 
 // CreateEventJSONBody defines parameters for CreateEvent.
 type CreateEventJSONBody struct {
-	Event   string `json:"event"`
-	Message string `json:"message"`
+	ElementId *string                 `json:"element_id,omitempty"`
+	EventType string                  `json:"event_type"`
+	Metadata  *map[string]interface{} `json:"metadata,omitempty"`
+	PageUrl   string                  `json:"page_url"`
+	SessionId string                  `json:"session_id"`
+	Timestamp time.Time               `json:"timestamp"`
 }
 
 // CreateEventJSONRequestBody defines body for CreateEvent for application/json ContentType.

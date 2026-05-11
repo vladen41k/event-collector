@@ -13,15 +13,29 @@ paths:
             schema:
               type: object
               required:
-                - event
-                - message
+                - event_type
+                - session_id
+                - page_url
+                - timestamp
               properties:
-                event:
+                event_type:
                   type: string
                   minLength: 1
-                message:
+                session_id:
                   type: string
                   minLength: 1
+                page_url:
+                  type: string
+                  minLength: 1
+                element_id:
+                  type: string
+                  minLength: 1
+                timestamp:
+                  type: string
+                  format: date-time
+                metadata:
+                  type: object
+                  additionalProperties: true
       responses:
         "204":
           description: ok

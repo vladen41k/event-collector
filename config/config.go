@@ -22,7 +22,7 @@ type HTTPServer struct {
 }
 
 type KafkaProducer struct {
-	Topic string `arg:"required,env:KAFKA_TOPIC"`
+	Topic   string `arg:"required,env:KAFKA_TOPIC"`
 	Address string `arg:"required,env:KAFKA_ADDRESS"`
 }
 

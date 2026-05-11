@@ -2,15 +2,18 @@ package v1
 
 import (
 	"context"
+	"encoding/json"
 	"log/slog"
+	"time"
 
+	"github.com/google/uuid"
 	"github.com/vladen41k/event-collector/internal/adapters/kafka"
 	"github.com/vladen41k/event-collector/internal/entity"
 	"github.com/vladen41k/event-collector/internal/usecases"
 )
 
 type HandlerServer struct {
-	log *slog.Logger
+	log      *slog.Logger
 	producer *kafka.Producer
 }
 
@@ -22,19 +25,34 @@ func (s *HandlerServer) CreateEvent(ctx context.Context, request CreateEventRequ
 	body := request.Body
 	if body == nil {
 		s.log.WarnContext(ctx, "empty create event body")
-		return CreateEvent400JSONResponse {ErrorMessage: "" }, nil
+		return CreateEvent400JSONResponse{ErrorMessage: "body is empty"}, nil
 	}
 
-	s.log.InfoContext(ctx, "event received",
-		slog.String("event", body.Event),
-		slog.String("message", body.Message),
-	)
+	bodyJSON, err := json.Marshal(body)
+	if err != nil {
+		s.log.ErrorContext(ctx, "marshal event body failed", "err", err)
+	} else {
+		s.log.InfoContext(ctx, "event received", slog.String("body", string(bodyJSON)))
+	}
 
 	usecase := usecases.NewEventUseCase(s.producer)
-	usecase.SendMesage(
+	err = usecase.SendMessage(
 		ctx,
-		&entity.Event{Event: body.Event, Message: body.Message},
+		&entity.Event{
+			EventID:    uuid.NewString(),
+			EventType:  body.EventType,
+			SessionID:  body.SessionId,
+			PageURL:    body.PageUrl,
+			ElementID:  *body.ElementId,
+			Timestamp:  body.Timestamp.Format(time.RFC3339),
+			ReceivedAt: time.Now().Format(time.RFC3339),
+			Metadata:   *body.Metadata,
+		},
 	)
+	if err != nil {
+		s.log.ErrorContext(ctx, "send event failed", "err", err)
+		return CreateEvent400JSONResponse{ErrorMessage: "something wrong"}, nil
+	}
 
 	return CreateEvent204Response{}, nil
 }

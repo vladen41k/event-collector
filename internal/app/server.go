@@ -22,7 +22,7 @@ func NewHTTPServer(cfg config.HTTPServer, log *slog.Logger, producer *kafka.Prod
 	handler := v1.NewStrictHandler(handlerServer, nil)
 	v1.HandlerFromMux(handler, router)
 
-	srv :=  &http.Server{
+	srv := &http.Server{
 		Addr:         cfg.Address,
 		Handler:      router,
 		ReadTimeout:  cfg.Timeout,
@@ -33,7 +33,7 @@ func NewHTTPServer(cfg config.HTTPServer, log *slog.Logger, producer *kafka.Prod
 	return &Server{srv: srv, log: log}
 }
 
-func (s *Server) RurHTTPServer(errCh chan error) {
+func (s *Server) RunHTTPServer(errCh chan error) {
 	s.log.Info("http server started", slog.String("addr", s.srv.Addr))
 	if err := s.srv.ListenAndServe(); err != nil && err != http.ErrServerClosed {
 		errCh <- err

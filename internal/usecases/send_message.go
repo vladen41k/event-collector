@@ -18,6 +18,6 @@ func NewEventUseCase(sender EventSender) *EventUseCase {
 	return &EventUseCase{sender: sender}
 }
 
-func (uc *EventUseCase) SendMesage(ctx context.Context, msg *entity.Event) error {
+func (uc *EventUseCase) SendMessage(ctx context.Context, msg *entity.Event) error {
 	return uc.sender.Send(ctx, msg)
 }

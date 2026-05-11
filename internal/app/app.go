@@ -32,7 +32,7 @@ func Start(cfg *config.Config) error {
 	server := NewHTTPServer(cfg.HTTPServer, log, kafkaProducer)
 	serverErr := make(chan error, 1)
 
-	go server.RurHTTPServer(serverErr)
+	go server.RunHTTPServer(serverErr)
 
 	done := make(chan os.Signal, 1)
 	signal.Notify(done, os.Interrupt, syscall.SIGTERM)
