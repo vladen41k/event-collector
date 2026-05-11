@@ -1,0 +1,38 @@
+openapi: 3.0.3
+info:
+  title: Click API
+  version: 1.0.0
+paths:
+  /events:
+    post:
+      operationId: CreateEvent
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - event
+                - message
+              properties:
+                event:
+                  type: string
+                  minLength: 1
+                message:
+                  type: string
+                  minLength: 1
+      responses:
+        "204":
+          description: ok
+        "400":
+          description: bad_request
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - error_message
+                properties:
+                  error_message:
+                    type: string

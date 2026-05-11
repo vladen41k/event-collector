@@ -1,0 +1,6 @@
+package: v1
+output: internal/api/http/v1/server.gen.go
+generate:
+  models: true
+  chi-server: true
+  strict-server: true
