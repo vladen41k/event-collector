@@ -3,7 +3,7 @@ info:
   title: Click API
   version: 1.0.0
 paths:
-  /events:
+  /v1/events:
     post:
       operationId: CreateEvent
       requestBody:
@@ -49,4 +49,19 @@ paths:
                   - error_message
                 properties:
                   error_message:
+                    type: string
+  /health:
+    get:
+      operationId: GetHealth
+      responses:
+        "200":
+          description: ok
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - name
+                properties:
+                  name:
                     type: string

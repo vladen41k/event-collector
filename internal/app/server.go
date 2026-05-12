@@ -16,18 +16,18 @@ type Server struct {
 	log *slog.Logger
 }
 
-func NewHTTPServer(cfg config.HTTPServer, log *slog.Logger, producer *kafka.Producer) *Server {
-	handlerServer := v1.NewHandlerServer(log, producer)
+func NewHTTPServer(cfg *config.Config, log *slog.Logger, producer *kafka.Producer) *Server {
+	handlerServer := v1.NewHandlerServer(log, producer, cfg.AppName)
 	router := chi.NewRouter()
 	handler := v1.NewStrictHandler(handlerServer, nil)
 	v1.HandlerFromMux(handler, router)
 
 	srv := &http.Server{
-		Addr:         cfg.Address,
+		Addr:         cfg.HTTPServer.Address,
 		Handler:      router,
-		ReadTimeout:  cfg.Timeout,
-		WriteTimeout: cfg.Timeout,
-		IdleTimeout:  cfg.IdleTimeout,
+		ReadTimeout:  cfg.HTTPServer.Timeout,
+		WriteTimeout: cfg.HTTPServer.Timeout,
+		IdleTimeout:  cfg.HTTPServer.IdleTimeout,
 	}
 
 	return &Server{srv: srv, log: log}

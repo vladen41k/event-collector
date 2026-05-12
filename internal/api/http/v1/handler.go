@@ -13,12 +13,17 @@ import (
 )
 
 type HandlerServer struct {
+	appName  string
 	log      *slog.Logger
 	producer *kafka.Producer
 }
 
-func NewHandlerServer(log *slog.Logger, producer *kafka.Producer) *HandlerServer {
-	return &HandlerServer{log: log, producer: producer}
+func NewHandlerServer(log *slog.Logger, producer *kafka.Producer, appName string) *HandlerServer {
+	return &HandlerServer{log: log, producer: producer, appName: appName}
+}
+
+func (s *HandlerServer) GetHealth(ctx context.Context, request GetHealthRequestObject) (GetHealthResponseObject, error) {
+	return GetHealth200JSONResponse{Name: s.appName}, nil
 }
 
 func (s *HandlerServer) CreateEvent(ctx context.Context, request CreateEventRequestObject) (CreateEventResponseObject, error) {

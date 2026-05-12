@@ -9,7 +9,7 @@ import (
 
 type Config struct {
 	Env     string `arg:"env:ENV" default:"dev"`
-	AppName string `arg:"env:APP_NAME" default:"api-gateway"`
+	AppName string `arg:"env:APP_NAME" default:"event-collector"`
 
 	HTTPServer
 	KafkaProducer

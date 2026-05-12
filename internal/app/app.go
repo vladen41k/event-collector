@@ -29,7 +29,7 @@ func Start(cfg *config.Config) error {
 		}
 	}()
 
-	server := NewHTTPServer(cfg.HTTPServer, log, kafkaProducer)
+	server := NewHTTPServer(cfg, log, kafkaProducer)
 	serverErr := make(chan error, 1)
 
 	go server.RunHTTPServer(serverErr)
