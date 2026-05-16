@@ -29,13 +29,14 @@ func (s *HandlerServer) GetHealth(ctx context.Context, request GetHealthRequestO
 func (s *HandlerServer) CreateEvent(ctx context.Context, request CreateEventRequestObject) (CreateEventResponseObject, error) {
 	body := request.Body
 	if body == nil {
-		s.log.WarnContext(ctx, "empty create event body")
+		s.log.ErrorContext(ctx, "empty create event body")
 		return CreateEvent400JSONResponse{ErrorMessage: "body is empty"}, nil
 	}
 
 	bodyJSON, err := json.Marshal(body)
 	if err != nil {
 		s.log.ErrorContext(ctx, "marshal event body failed", "err", err)
+		return CreateEvent400JSONResponse{ErrorMessage: "marshal event body failed"}, nil
 	} else {
 		s.log.InfoContext(ctx, "event received", slog.String("body", string(bodyJSON)))
 	}
