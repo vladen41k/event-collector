@@ -2,12 +2,14 @@ package app
 
 import (
 	"context"
+	"fmt"
 	"log/slog"
 	"os"
 	"os/signal"
 	"syscall"
 
 	"github.com/vladen41k/event-collector/config"
+	grpcadapter "github.com/vladen41k/event-collector/internal/adapters/grpc"
 	"github.com/vladen41k/event-collector/internal/adapters/kafka"
 )
 
@@ -29,7 +31,17 @@ func Start(cfg *config.Config) error {
 		}
 	}()
 
-	server := NewHTTPServer(cfg, log, kafkaProducer)
+	grpcClient, err := grpcadapter.NewClient(&cfg.GRPCClient)
+	if err != nil {
+		return fmt.Errorf("grpcadapter.NewClient: %w", err)
+	}
+	defer func() {
+		if err := grpcClient.Close(); err != nil {
+			log.Error("close grpc client error", "err", err)
+		}
+	}()
+
+	server := NewHTTPServer(cfg, log, kafkaProducer, grpcClient)
 	serverErr := make(chan error, 1)
 
 	go server.RunHTTPServer(serverErr)

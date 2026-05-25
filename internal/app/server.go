@@ -7,6 +7,7 @@ import (
 
 	"github.com/go-chi/chi/v5"
 	"github.com/vladen41k/event-collector/config"
+	grpcadapter "github.com/vladen41k/event-collector/internal/adapters/grpc"
 	"github.com/vladen41k/event-collector/internal/adapters/kafka"
 	"github.com/vladen41k/event-collector/internal/api/http/v1"
 )
@@ -16,8 +17,8 @@ type Server struct {
 	log *slog.Logger
 }
 
-func NewHTTPServer(cfg *config.Config, log *slog.Logger, producer *kafka.Producer) *Server {
-	handlerServer := v1.NewHandlerServer(log, producer, cfg.AppName)
+func NewHTTPServer(cfg *config.Config, log *slog.Logger, producer *kafka.Producer, grpcClient *grpcadapter.Client) *Server {
+	handlerServer := v1.NewHandlerServer(log, producer, grpcClient, cfg.AppName)
 	router := chi.NewRouter()
 	handler := v1.NewStrictHandler(handlerServer, nil)
 	v1.HandlerFromMux(handler, router)

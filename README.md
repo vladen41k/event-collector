@@ -25,6 +25,8 @@ HTTP_TIMEOUT=5s
 HTTP_IDLE_TIMEOUT=60s
 KAFKA_ADDRESS=localhost:9092
 KAFKA_TOPIC=clickstream.events
+GRPC_ADDRESS=localhost:9090
+GRPC_TIMEOUT=3s
 ```
 
 ## Запуск

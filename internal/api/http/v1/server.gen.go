@@ -21,6 +21,7 @@ type CreateEventJSONBody struct {
 	Metadata  *map[string]interface{} `json:"metadata,omitempty"`
 	PageUrl   string                  `json:"page_url"`
 	SessionId string                  `json:"session_id"`
+	Sync      *bool                   `json:"sync,omitempty"`
 	Timestamp time.Time               `json:"timestamp"`
 }
 

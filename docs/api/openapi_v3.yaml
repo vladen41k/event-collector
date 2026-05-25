@@ -33,6 +33,8 @@ paths:
                 timestamp:
                   type: string
                   format: date-time
+                sync:
+                  type: boolean
                 metadata:
                   type: object
                   additionalProperties: true

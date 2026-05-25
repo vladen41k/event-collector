@@ -13,6 +13,7 @@ type Config struct {
 
 	HTTPServer
 	KafkaProducer
+	GRPCClient
 }
 
 type HTTPServer struct {
@@ -24,6 +25,11 @@ type HTTPServer struct {
 type KafkaProducer struct {
 	Topic   string `arg:"required,env:KAFKA_TOPIC"`
 	Address string `arg:"required,env:KAFKA_ADDRESS"`
+}
+
+type GRPCClient struct {
+	Address string        `arg:"required,env:GRPC_ADDRESS"`
+	Timeout time.Duration `arg:"env:GRPC_TIMEOUT" default:"3s"`
 }
 
 func MustLoad() *Config {
